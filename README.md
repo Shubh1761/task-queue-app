@@ -44,17 +44,6 @@ Override via environment or command line, e.g.:
 - **Stopped queued tasks**: We do not remove the item from the queue; when a worker eventually takes it, it sees STOPPED and skips. This keeps the implementation simple and avoids custom queue removal; the client has already been notified via the completed future.
 - **No persistence of task metadata**: `task` and `taskParams` are accepted but not used beyond storage in the request; execution is purely time-based (sleep).
 
-## How to Run
-
-- **Build**: `./mvnw clean package` (or `mvnw.cmd` on Windows)
-- **Run**: `./mvnw spring-boot:run` or run the JAR from `target/`.
-
-Default port is 8080. Example:
-
-```bash
-curl -X POST http://localhost:8080/queueTask -H "Content-Type: application/json" -d "{\"id\":\"task-1\",\"task\":\"example\",\"taskParams\":{},\"time\":2}"
-```
-
 ## API Summary
 
 | Endpoint       | Request Body                          | Response              |
